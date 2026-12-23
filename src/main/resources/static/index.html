@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeatLock: movie booking demo</title>
+  <meta name="description" content="A Spring Boot and MySQL movie booking demo that never sells the same seat twice.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 5h20v15a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z' fill='%23f5a300'/><path d='M3 14h4v14h18V14h4v17H3z' fill='%232b1230'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#/">SeatLock</a>
+    <nav aria-label="Main">
+      <a href="#/" data-nav="home">Movies</a>
+      <a href="#/race" data-nav="race">50-user race</a>
+      <a href="#/bookings" data-nav="bookings">My bookings</a>
+    </nav>
+    <button id="account" class="link" type="button"></button>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <footer>A portfolio demo. The movies are invented and no real payment is taken.</footer>
+  <dialog id="dialog"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
