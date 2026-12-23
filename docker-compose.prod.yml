@@ -1,0 +1,26 @@
+# Used on the server together with docker-compose.yml. Adds HTTPS and memory limits for a 2 GB machine.
+services:
+  db:
+    restart: unless-stopped
+    command: ["--performance-schema=OFF"]
+    mem_limit: 700m
+  app:
+    mem_limit: 700m
+    environment:
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - app
+
+volumes:
+  caddy-data:

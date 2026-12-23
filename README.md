@@ -1,4 +1,4 @@
-# SeatLock
+# Movie Bookings
 
 A movie ticket booking app that never sells the same seat twice. Spring Boot serves both the REST API and the web pages, so it is one project, one deployment and one URL.
 
@@ -37,6 +37,18 @@ $env:DB_PASSWORD="your-mysql-password"
 On macOS or Linux, use `export DB_PASSWORD=...` and `sh mvnw`.
 
 The app creates its own database, `bookmyshow_live`. Tests use `bookmyshow_test`, which is wiped on every run.
+
+## Deploy
+
+On an Ubuntu server with ports 80 and 443 open, and a domain name pointing to it:
+
+```bash
+git clone <this repo> movie-bookings
+cd movie-bookings
+bash deploy.sh your-name.duckdns.org
+```
+
+This installs Docker, creates a random database password and starts MySQL, the app and Caddy, which handles HTTPS. To publish changes, run `git pull && bash deploy.sh`.
 
 ## API
 
